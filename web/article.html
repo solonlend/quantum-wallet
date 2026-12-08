@@ -105,6 +105,13 @@
   <p>Quantum computing is not as scary as it is made out to be, for wallets or for anything else that relies on signatures. The hard part of the defence is already done, and not by us. The standard exists, and Arc has put the verifier into the chain on both testnet and mainnet. What was missing was someone wiring those pieces into something a person can click, and measuring the result.</p>
   <p>The wiring turned out to be small: two contracts, a signer, and a page. The same contracts would deploy unchanged on Arc mainnet. We have not done that, and we are not asking anyone to put money in it.</p>
   <p>None of this means the work is finished. Chains, wallets and exchanges still have to make the move, and that will take time. But it is an engineering job with known parts, and one small experiment was enough to show a working version of it. When the next quantum headline arrives, that is worth remembering.</p>
+  <h2>Code and contracts</h2>
+  <p>Everything here is open source under the MIT licence: the two contracts, the signer, the relayer and the page.</p>
+  <ul>
+    <li>Source: <a href="https://github.com/solonlend/quantum-wallet" target="_blank" rel="noopener noreferrer">github.com/solonlend/quantum-wallet</a></li>
+    <li>Wallet factory on Arc testnet: <a href="https://testnet.arcscan.app/address/0xb4c68da17436b7e26d2e013641b14616a6f36d73" target="_blank" rel="noopener noreferrer"><code>0xb4c68da17436b7e26d2e013641b14616a6f36d73</code></a>. Each wallet is its own contract, created by this factory.</li>
+    <li>Arc's SLH-DSA verifier: <code>0x1800000000000000000000000000000000000004</code></li>
+  </ul>
   <p><a class="cta" href="./">Try the attack</a></p>
 </main>
 <footer>
