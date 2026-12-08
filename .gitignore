@@ -1,0 +1,7 @@
+node_modules/
+out/
+cache/
+relayer/state/
+web/test/downloads/
+web/test/shots/
+deployments/testnet.json

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum computing is not as scary as it sounds. We ran an experiment to check.</title>
+<link rel="icon" type="image/svg+xml" href="assets/shadowpaper-mark.svg">
+<meta name="description" content="A contract wallet whose only key is a post-quantum key, verified on-chain by Arc. What it costs, what it proves, and what it does not solve.">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f5f1; color: #16181d; font: 18px/1.65 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  header.bar { display: flex; align-items: center; gap: 10px; padding: 18px 24px; border-bottom: 1px solid #e2e0d8; background: #fbfaf7; }
+  header.bar img { width: 26px; height: 26px; }
+  header.bar a { color: inherit; text-decoration: none; font-weight: 650; }
+  header.bar a { white-space: nowrap; }
+  @media (max-width: 480px) { header.bar { padding: 14px 16px; font-size: 16px; } header.bar .try { font-size: 14px; padding: 7px 12px; } }
+  header.bar .try { margin-left: auto; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; background: #16181d; color: #fff; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  .kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #6b6f7a; margin: 0 0 14px; }
+  h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 18px; }
+  .lead { font-size: 21px; line-height: 1.5; color: #3a3e48; margin: 0 0 12px; }
+  .meta { font-size: 14px; color: #6b6f7a; margin: 0 0 40px; }
+  h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.01em; margin: 52px 0 12px; }
+  p { margin: 0 0 18px; }
+  a { color: #1d4ed8; }
+  code { font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace; background: #ecebe5; padding: 2px 6px; border-radius: 5px; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 16px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #e2e0d8; vertical-align: top; }
+  th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #6b6f7a; font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .box { background: #fff; border: 1px solid #e2e0d8; border-radius: 14px; padding: 20px 22px; margin: 24px 0; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  ul { padding-left: 22px; margin: 0 0 18px; }
+  li { margin-bottom: 8px; }
+  .cta { display: inline-block; margin-top: 6px; font-weight: 650; padding: 13px 20px; border-radius: 999px; background: #16181d; color: #fff; text-decoration: none; }
+  footer { max-width: 720px; margin: 0 auto; padding: 0 24px 56px; font-size: 14px; color: #6b6f7a; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="assets/shadowpaper-mark.svg" alt="">
+  <a href="./">Quantum Wallet</a>
+  <a class="try" href="./">Open the demo</a>
+</header>
+<main>
+  <p class="kicker">Experiment · Arc testnet</p>
+  <h1>Quantum computing is not as scary as it sounds. We ran an experiment to check.</h1>
+  <p class="lead">This is an experiment, not a product. We wanted to know whether the quantum threat to crypto is as frightening as the headlines make it sound. It is not. The defence already exists as a published standard, and to prove it works we put it into a wallet on a live chain, where a transfer costs about one cent to verify.</p>
+  <p class="meta">ShadowPaper · December 2026 · Unaudited demonstration, test funds only</p>
+
+  <h2>The question</h2>
+  <p>Almost every crypto wallet is protected by an elliptic-curve key. The first time a wallet sends a transaction, its public key becomes visible on-chain. A large enough quantum computer running Shor's algorithm could work backwards from that public key to the private key, and then sign transfers the chain would accept as genuine.</p>
+  <p>That sounds like the end of crypto, and every round of quantum news is read that way. Three things are usually left out.</p>
+  <ul>
+    <li><strong>No machine capable of this exists today.</strong></li>
+    <li><strong>A quantum computer does not break everything.</strong> Shor's algorithm attacks one family of maths: the kind behind elliptic-curve and RSA keys. Hash functions, which blockchains use for addresses, block links, Merkle trees and mining, are a different matter. The known quantum attacks on them (Grover's search for inverting a hash, and related methods for finding collisions) give far smaller speed-ups, which longer hash outputs are designed to absorb.</li>
+    <li><strong>The replacements are already standardised.</strong> In August 2024 NIST published three post-quantum standards: <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">FIPS 203</a> for key exchange, and <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">FIPS 204</a> and <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">FIPS 205</a> for signatures. The same standards are meant for banks, browsers and governments, not just blockchains.</li>
+  </ul>
+  <p>So the real exposure is narrow: signatures and key exchange have to be swapped for new ones. That is true for a wallet, for a chain's validators, for an exchange's login, and for the padlock in your browser. It is a migration, and migrations are slow and tedious, but nobody has to invent anything first.</p>
+  <p>So instead of arguing about how scared to be, we ran a test on the piece closest to users: the wallet. The question was narrow: <strong>can an ordinary user hold funds behind a post-quantum signature right now, on a live chain, without waiting for the chain itself to change?</strong> If the answer is yes for the wallet, the same swap is available everywhere else signatures are used, and a quantum computer becomes a reason to upgrade, not a reason to panic.</p>
+
+  <h2>What we built</h2>
+  <p>A web page where you create a wallet in your browser, receive test USDC, and send it. There is no MetaMask and no elliptic-curve key that can move the funds.</p>
+  <ul>
+    <li><strong>The key.</strong> Your browser generates an SLH-DSA key, the hash-based signature scheme NIST standardised as <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">FIPS 205</a>. Its security rests on hash functions, not on the elliptic-curve maths that Shor's algorithm attacks.</li>
+    <li><strong>The wallet.</strong> Each key gets its own small contract. The contract stores the public key at creation and can never change it. It has no owner, no admin, no upgrade path and no recovery.</li>
+    <li><strong>The check.</strong> To move funds, you sign the transfer with your SLH-DSA key. The contract hands the signature to a verifier that Arc ships as part of the chain. If the verifier says no, nothing moves.</li>
+  </ul>
+  <p>That last part is what makes this practical. Verifying a hash-based signature in ordinary contract code would be very expensive. Arc provides the verification as a built-in function, so the contract only has to ask.</p>
+
+  <h2>Attack it yourself</h2>
+  <p>The first thing on the demo page is a button. It puts 100 USDC in a normal wallet and 100 in a quantum-resistant one, then plays the same attack against both.</p>
+  <p>On the normal side, we stand in for the quantum computer by simply handing the attacker the private key, which is what Shor's algorithm would give them. The attacker signs a transfer, the chain's own signature check accepts it, and the balance goes to zero. On the other side the attacker has nothing to recover: they submit a forged signature, Arc's verifier rejects it, and the balance stays at 100.</p>
+  <p>Both checks are real calls to Arc testnet. The quantum computer and the two balances are simulated, and the page says so.</p>
+  <p><a class="cta" href="./">Open the demo</a></p>
+
+  <h2>What it costs</h2>
+  <p>Post-quantum signatures are bigger and slower than the ones wallets use today. We measured how much.</p>
+  <table>
+    <thead><tr><th>Measurement</th><th>Result</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Public key</td><td class="num">32 bytes</td><td>Stored in the wallet contract</td></tr>
+      <tr><td>Signature</td><td class="num">7,856 bytes</td><td>A typical elliptic-curve signature is 65 bytes</td></tr>
+      <tr><td>On-chain verification</td><td class="num">≈ 382,516 gas</td><td>About 0.0096 USDC at a gas price of 25 gwei</td></tr>
+      <tr><td>Signing in the browser</td><td class="num">≈ 0.6 s</td><td>Median of three runs on one laptop, in desktop Chrome</td></tr>
+    </tbody>
+  </table>
+  <p>The signature is roughly 120 times larger, and you can feel a short pause when you sign. Neither gets in the way of using the wallet: a transfer still costs about a cent to verify.</p>
+  <p>The signing code in the page is our own implementation written from the standard, with no external libraries. We checked it against NIST's official test vectors, against OpenSSL, and against Arc's verifier on-chain.</p>
+
+  <h2>What this does not solve</h2>
+  <p>We would rather be exact about the boundary than oversell it.</p>
+  <div class="box">
+    <ul>
+      <li><strong>Only your authorisation is post-quantum.</strong> Arc's consensus and the transaction that carries your signature to the chain still use classical signatures. Breaking elliptic-curve keys would not let an attacker authorise a transfer from this wallet, assuming the contract, our signer and Arc's verifier are all correct. The chain around the wallet has not changed.</li>
+      <li><strong>The security level is the entry tier.</strong> SLH-DSA-SHA2-128s targets NIST security category 1, which uses AES-128 key search as its reference. That is not 128-bit quantum security: idealised Grover search needs roughly 2<sup>64</sup> iterations against that reference. These are theoretical reference costs, not measured attacks. Arc's documented verifier supports only this parameter set.</li>
+      <li><strong>It is a contract wallet with a relayer.</strong> A small service pays gas and submits your signed transfer. It can delay or refuse a request. It cannot change a transfer you signed or move funds on its own.</li>
+      <li><strong>There is no recovery.</strong> Lose the key file and access is gone.</li>
+      <li><strong>It is unaudited.</strong> This is a demonstration on testnet with faucet USDC. Keep real funds out of it.</li>
+    </ul>
+  </div>
+
+  <h2>What we learned</h2>
+  <p>Quantum computing is not as scary as it is made out to be, for wallets or for anything else that relies on signatures. The hard part of the defence is already done, and not by us. The standard exists, and Arc has put the verifier into the chain on both testnet and mainnet. What was missing was someone wiring those pieces into something a person can click, and measuring the result.</p>
+  <p>The wiring turned out to be small: two contracts, a signer, and a page. The same contracts would deploy unchanged on Arc mainnet. We have not done that, and we are not asking anyone to put money in it.</p>
+  <p>None of this means the work is finished. Chains, wallets and exchanges still have to make the move, and that will take time. But it is an engineering job with known parts, and one small experiment was enough to show a working version of it. When the next quantum headline arrives, that is worth remembering.</p>
+  <p><a class="cta" href="./">Try the attack</a></p>
+</main>
+<footer>
+  This quantum wallet is an unaudited ShadowPaper experiment running on Arc testnet. Nothing on this page is financial advice.
+</footer>
+</body>
+</html>

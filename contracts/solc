@@ -1,0 +1,8 @@
+#!/bin/sh
+# Use the pre-existing local compiler; never fetch a compiler.
+compiler="$HOME/.solcx/solc-v0.8.20"
+if [ ! -x "$compiler" ]; then
+  echo "Local Solidity 0.8.20 compiler missing; installation is disabled." >&2
+  exit 1
+fi
+exec "$compiler" "$@"

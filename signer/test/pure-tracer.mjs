@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { sign, verify, signInternal, verifyInternal } from '../slh-dsa.mjs';
+const g=JSON.parse(readFileSync(new URL('./vectors/sigGen.json',import.meta.url))).testGroups.find(g=>g.signatureInterface==='external'&&g.preHash==='pure');
+const t=g.tests.find(t=>t.context===''),bytes=h=>new Uint8Array(Buffer.from(h,'hex'));
+const message=bytes(t.message),sk=bytes(t.sk),pk=bytes(t.pk),sig=sign(message,sk);
+assert.ok(Buffer.from(sig).equals(Buffer.from(t.signature,'hex')),'official pure-mode signature mismatch');
+assert.ok(verify(message,sig,pk));
+assert.equal(verifyInternal(message,sig,pk),false,'pure framing must be distinct');
+assert.equal(verify(message,sig.subarray(1),pk),false);
+const changed=sig.slice();changed[0]^=1;assert.equal(verify(message,changed,pk),false);
+assert.throws(()=>sign(message,sk.subarray(1)),TypeError);
+assert.throws(()=>sign(message,sk,new Uint8Array(15)),TypeError);
+assert.equal(verify('wrong type',sig,pk),false);
+assert.ok(signInternal instanceof Function);
+console.log('pure mode framing and input validation tracer passed');
